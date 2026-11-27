@@ -1,0 +1,7 @@
+# Everything needed to run all five services from one virtualenv (local development).
+# Each service also has its own requirements.txt, used when it is deployed alone.
+-r auth-service/requirements.txt
+-r document-service/requirements.txt
+-r ai-service/requirements.txt
+-r study-service/requirements.txt
+-r progress-service/requirements.txt

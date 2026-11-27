@@ -1,0 +1,65 @@
+# Full stack in containers: MongoDB, five backend services and the gateway.
+#
+#   cp .env.example .env      # then set JWT_SECRET and INTERNAL_SERVICE_KEY
+#   docker compose up --build
+#   open http://localhost:8080
+#
+# Only the gateway is published; the services talk to each other on the
+# internal network by name.
+
+x-service: &service
+  env_file: .env
+  environment: &service-env
+    DEBUG: "false"
+    MONGODB_URI: mongodb://mongo:27017
+    AUTH_SERVICE_URL: http://auth-service:8000
+    DOCUMENT_SERVICE_URL: http://document-service:8000
+    AI_SERVICE_URL: http://ai-service:8000
+    STUDY_SERVICE_URL: http://study-service:8000
+    PROGRESS_SERVICE_URL: http://progress-service:8000
+    CORS_ALLOWED_ORIGINS: http://localhost:8080
+  depends_on:
+    - mongo
+  restart: unless-stopped
+
+services:
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  auth-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: auth-service } }
+
+  document-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: document-service } }
+
+  ai-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: ai-service } }
+
+  study-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: study-service } }
+
+  progress-service:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: progress-service } }
+
+  gateway:
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    ports:
+      - "8080:80"
+    depends_on:
+      - auth-service
+      - document-service
+      - ai-service
+      - study-service
+      - progress-service
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

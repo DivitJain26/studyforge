@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Components only ever use the semantic names below, so the
+   light and dark themes are defined in exactly one place.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --border: #e3e6eb;
+  --border-strong: #cdd2da;
+  --text: #14171c;
+  --text-2: #56606e;
+  --text-3: #8a93a1;
+
+  --brand: #2370cd; /* links, icons, focus */
+  --brand-solid: #2370cd; /* filled buttons (white text) */
+  --brand-solid-hover: #1b64be;
+  --brand-soft: #e8f1fd;
+  --brand-ink: #1757ac; /* text on brand-soft */
+
+  --streak: #d9560b;
+  --streak-soft: #fdeee2;
+  --good: #0a8f20;
+  --good-soft: #e5f4e8;
+  --good-ink: #006c10;
+  --bad: #d43536;
+  --bad-soft: #fcebeb;
+  --bad-ink: #b02a2b;
+  --warn: #b97800;
+  --warn-soft: #fdf3d7;
+  --warn-ink: #8a5a00;
+
+  --bronze: #b0733f;
+  --silver: #7f8a99;
+  --gold: #c99a14;
+
+  /* Charts: validated categorical order (blue, orange, aqua) + a blue ramp. */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --chart-grid: #e7e9ee;
+  --chart-axis: #c5cad3;
+  --heat-0: #eceef2;
+  --heat-1: #b6d5f8;
+  --heat-2: #6aabf1;
+  --heat-3: #257de0;
+  --heat-4: #0f4a96;
+  /* Ordinal steps (discrete ordered categories): every step stays visible on the surface. */
+  --ord-1: #84b9f3;
+  --ord-2: #519ced;
+  --ord-3: #257de0;
+  --ord-4: #0f4a96;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 2px 6px rgb(16 24 40 / 0.06);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0e11;
+  --surface: #14171c;
+  --surface-2: #1b1f26;
+  --border: #242932;
+  --border-strong: #353c48;
+  --text: #eceef1;
+  --text-2: #a2aab6;
+  --text-3: #6d7683;
+
+  --brand: #5a9fef;
+  --brand-solid: #2370cd;
+  --brand-solid-hover: #2f7fdb;
+  --brand-soft: rgb(51 140 237 / 0.14);
+  --brand-ink: #8fc0f5;
+
+  --streak: #ff8a3d;
+  --streak-soft: rgb(255 138 61 / 0.13);
+  --good: #3fbf52;
+  --good-soft: rgb(10 172 35 / 0.14);
+  --good-ink: #6fd37b;
+  --bad: #eb6263;
+  --bad-soft: rgb(235 98 99 / 0.13);
+  --bad-ink: #f08c8d;
+  --warn: #f2b01e;
+  --warn-soft: rgb(251 179 21 / 0.12);
+  --warn-ink: #f5c453;
+
+  --bronze: #c98b57;
+  --silver: #aab3c0;
+  --gold: #e6b93a;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --chart-grid: #232831;
+  --chart-axis: #3a414d;
+  --heat-0: #1b1f26;
+  --heat-1: #0e3d7e;
+  --heat-2: #1757ac;
+  --heat-3: #338ced;
+  --heat-4: #84b9f3;
+  --ord-1: #1757ac;
+  --ord-2: #2370cd;
+  --ord-3: #519ced;
+  --ord-4: #9dc8f7;
+
+  --shadow-card: none;
+  --shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-brand: var(--brand);
+  --color-brand-solid: var(--brand-solid);
+  --color-brand-solid-hover: var(--brand-solid-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-streak: var(--streak);
+  --color-streak-soft: var(--streak-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-good-ink: var(--good-ink);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-ink: var(--bad-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-bronze: var(--bronze);
+  --color-silver: var(--silver);
+  --color-gold: var(--gold);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-pop: pop 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.97) translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+  ::selection {
+    background: var(--brand-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Flashcard flip */
+.flip-scene {
+  perspective: 1600px;
+}
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* AI-written Markdown (summaries, explanations) */
+.prose-sf {
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.prose-sf > * + * {
+  margin-top: 0.85em;
+}
+.prose-sf strong {
+  font-weight: 600;
+}
+.prose-sf ul,
+.prose-sf ol {
+  padding-left: 1.25rem;
+}
+.prose-sf ul {
+  list-style: disc;
+}
+.prose-sf ol {
+  list-style: decimal;
+}
+.prose-sf li + li {
+  margin-top: 0.3em;
+}
+.prose-sf li::marker {
+  color: var(--text-3);
+}
+.prose-sf code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.35em;
+}
+.prose-sf pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+}
+.prose-sf pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.prose-sf a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-sf blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.9rem;
+  color: var(--text-2);
+}
+.prose-sf table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.prose-sf th,
+.prose-sf td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+.prose-sf h1,
+.prose-sf h2,
+.prose-sf h3,
+.prose-sf h4 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 1.25em;
+}
+
+/* Recharts: keep focus rings off the plot area, they belong on controls. */
+.recharts-wrapper:focus,
+.recharts-surface:focus,
+.recharts-wrapper *:focus {
+  outline: none;
+}
